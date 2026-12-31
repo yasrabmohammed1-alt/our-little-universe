@@ -1,0 +1,299 @@
+
+.explore-page {
+  min-height: 100vh;
+  padding: 35px 7%;
+  color: #eee9df;
+  background:
+    radial-gradient(circle at 50% 10%, #34534355, transparent 38%),
+    #10251e;
+  overflow: hidden;
+}
+
+.explore-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #c5a66a40;
+  background: transparent;
+  color: #d9d1c1;
+  padding: 11px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.3s ease;
+}
+
+.explore-back:hover {
+  background: #c5a66a18;
+  border-color: #c5a66a;
+  transform: translateX(-3px);
+}
+
+.explore-header {
+  text-align: center;
+  padding: 85px 0 65px;
+}
+
+.explore-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d0b77f;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.explore-header h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(65px, 9vw, 110px);
+  font-weight: 400;
+  line-height: 0.85;
+  margin: 30px 0;
+  color: #eee9df;
+}
+
+.explore-header h1 em {
+  color: #d0b77f;
+  font-weight: 400;
+}
+
+.explore-header > p {
+  color: #aeb8aa;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.explore-stars {
+  color: #d0b77f;
+  margin-top: 35px;
+  font-size: 18px;
+  letter-spacing: 8px;
+  opacity: 0.8;
+}
+
+.explore-grid {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.explore-card {
+  position: relative;
+  min-height: 350px;
+  padding: 30px;
+  border: 1px solid #d0b77f30;
+  border-radius: 5px;
+  background: linear-gradient(
+    145deg,
+    #ffffff0b,
+    #ffffff03
+  );
+  display: flex;
+  flex-direction: column;
+  transition: 0.35s ease;
+}
+
+.explore-card:hover {
+  border-color: #d0b77f80;
+  transform: translateY(-5px);
+  background: linear-gradient(
+    145deg,
+    #ffffff12,
+    #ffffff05
+  );
+}
+
+.explore-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 27px;
+}
+
+.explore-card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d0b77f55;
+  border-radius: 50%;
+  color: #d0b77f;
+}
+
+.explore-card-number {
+  color: #aeb8aa;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.explore-card h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #eee9df;
+  margin: 0 0 8px;
+}
+
+.explore-card-intro {
+  color: #aeb8aa;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0 0 23px;
+}
+
+.explore-reveal,
+.fortune-reveal,
+.secret-reveal {
+  flex: 1;
+  min-height: 125px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: #0b1d17;
+  border: 1px solid #d0b77f20;
+  border-radius: 3px;
+}
+
+.explore-reveal > span,
+.secret-reveal > span {
+  color: #d0b77f;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.explore-reveal p,
+.secret-reveal p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.45;
+  color: #eee9df;
+  margin: 12px 0 0;
+}
+
+.message-reveal p {
+  font-size: 19px;
+}
+
+.fortune-reveal {
+  align-items: center;
+  text-align: center;
+  color: #d0b77f;
+  gap: 14px;
+}
+
+.fortune-reveal p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #eee9df;
+  margin: 0;
+}
+
+.fortune-reveal span {
+  color: #aeb8aa;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.secret-reveal {
+  align-items: center;
+  text-align: center;
+  color: #d0b77f;
+  gap: 15px;
+}
+
+.secret-reveal p {
+  font-size: 20px;
+  margin: 0;
+}
+
+.secret-reveal.is-open {
+  border-color: #d0b77f65;
+  background: linear-gradient(145deg, #243b2e, #0b1d17);
+}
+
+.secret-reveal.is-open > span {
+  margin-top: 5px;
+}
+
+.explore-action {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 5px;
+  margin-top: 20px;
+  border: none;
+  border-bottom: 1px solid #d0b77f75;
+  background: transparent;
+  color: #d0b77f;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: 0.25s ease;
+}
+
+.explore-action:hover {
+  color: #f0dfb5;
+  gap: 16px;
+}
+
+.explore-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  padding: 75px 0 30px;
+  color: #d0b77f;
+}
+
+.explore-footer p {
+  color: #aeb8aa;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .explore-page {
+    padding: 22px 6%;
+  }
+
+  .explore-header {
+    padding: 65px 0 45px;
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .explore-card {
+    min-height: 330px;
+    padding: 23px;
+  }
+
+  .explore-card h2 {
+    font-size: 29px;
+  }
+
+  .explore-footer {
+    padding-top: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-card,
+  .explore-action,
+  .explore-back {
+    transition: none;
+  }
+}

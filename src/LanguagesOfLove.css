@@ -1,0 +1,402 @@
+
+.love-universe {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 35px 7% 55px;
+  color: #eee9df;
+  background:
+    radial-gradient(ellipse at 50% 38%, #1c4938 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 80%, #142f25 0%, transparent 40%),
+    #091b15;
+}
+
+.universe-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  color: #c9c5b7;
+  border: 1px solid #ffffff20;
+  border-radius: 30px;
+  background: #ffffff08;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.universe-back:hover {
+  background: #ffffff16;
+  border-color: #c5a66a80;
+  color: #e5c98f;
+}
+
+.universe-heading {
+  text-align: center;
+  margin: 55px auto 15px;
+}
+
+.universe-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c5a66a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.universe-heading h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 400;
+  margin: 17px 0 12px;
+}
+
+.universe-heading h1 em {
+  color: #d7bd82;
+  font-weight: 400;
+}
+
+.universe-heading p {
+  color: #aebbb0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.galaxy-area {
+  width: min(100%, 1100px);
+  margin: 20px auto 0;
+  position: relative;
+}
+
+.galaxy-glow {
+  position: absolute;
+  width: 70%;
+  height: 75%;
+  left: 15%;
+  top: 10%;
+  border-radius: 50%;
+  background: #c5a66a0b;
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.heart-galaxy {
+  width: 100%;
+  height: clamp(350px, 55vw, 590px);
+  max-height: 590px;
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.heart-galaxy::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  height: 75%;
+  left: 15%;
+  top: 10%;
+  background: radial-gradient(
+    ellipse,
+    #1b4936 0%,
+    #123426 45%,
+    #0a2018 75%,
+    transparent 100%
+  );
+  filter: blur(25px);
+  z-index: -1;
+}
+
+.galaxy-star {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+.galaxy-star span {
+  width: 7px;
+  height: 7px;
+  display: block;
+  transform: rotate(45deg);
+  background: #e6ce8b;
+  box-shadow:
+    0 0 7px #e6ce8b,
+    0 0 15px #d6b96c,
+    0 0 25px #d6b96c55;
+  transition: 0.3s ease;
+}
+
+.galaxy-star:hover span {
+  width: 12px;
+  height: 12px;
+  background: #fff2bd;
+  box-shadow:
+    0 0 10px #fff2bd,
+    0 0 25px #e6ce8b,
+    0 0 45px #e6ce8b;
+}
+
+.galaxy-star.selected-star span {
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  box-shadow:
+    0 0 12px #fff,
+    0 0 28px #f4df9e,
+    0 0 50px #f4df9e;
+}
+
+.galaxy-star.discovered-star:not(.selected-star) span {
+  background: #d6bd7e;
+  box-shadow:
+    0 0 8px #d6bd7e,
+    0 0 17px #d6bd7e88;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.galaxy-instruction {
+  text-align: center;
+  color: #c5bda7;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+  margin-top: -4px;
+}
+
+.universe-progress {
+  width: min(420px, 90%);
+  margin: 35px auto;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: #b9b8a8;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 10px;
+  background: #ffffff18;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #9c8150, #f1d99a);
+  transition: width 0.4s ease;
+}
+
+.love-reveal,
+.love-finale {
+  position: relative;
+  width: min(490px, 100%);
+  margin: 35px auto;
+  padding: 35px 30px;
+  text-align: center;
+  border: 1px solid #c5a66a55;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #19382b, #10251d);
+  box-shadow: 0 15px 60px #00000030;
+  animation: reveal-appear 0.4s ease both;
+}
+
+@keyframes reveal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close-reveal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: #aeb9ad;
+  cursor: pointer;
+}
+
+.reveal-number {
+  color: #c5a66a;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.love-reveal h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-size: 33px;
+  margin: 20px 0 12px;
+}
+
+.reveal-translation {
+  color: #f0dca8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 5vw, 35px);
+  margin: 15px 0;
+  direction: auto;
+}
+
+.reveal-heart {
+  display: block;
+  font-size: 25px;
+  color: #d8bd7d;
+  margin: 12px;
+}
+
+.reveal-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.reveal-controls button,
+.love-finale button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: 1px solid #c5a66a55;
+  border-radius: 30px;
+  background: #ffffff08;
+  color: #e7d7b2;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.reveal-controls button:hover,
+.love-finale button:hover {
+  background: #c5a66a20;
+}
+
+.finale-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 35px auto;
+  padding: 14px 22px;
+  color: #ead5a3;
+  border: 1px solid #c5a66a70;
+  border-radius: 30px;
+  background: #c5a66a12;
+  cursor: pointer;
+}
+
+.love-finale {
+  padding: 45px 30px;
+}
+
+.finale-sparkle {
+  display: block;
+  color: #e4c88d;
+  margin-bottom: 20px;
+}
+
+.love-finale h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.love-finale .finale-highlight {
+  color: #e5c98f;
+  font-style: italic;
+}
+
+.love-finale p {
+  color: #b7c1b6;
+  font-size: 13px;
+  line-height: 2;
+  margin: 22px 0;
+}
+
+.love-finale strong {
+  display: block;
+  color: #f0dca8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 22px;
+}
+
+.finale-heart {
+  display: block;
+  color: #e5c98f;
+  margin: 15px auto 25px;
+}
+
+.universe-footer {
+  text-align: center;
+  margin-top: 65px;
+  color: #75877a;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .love-universe {
+    padding: 22px 17px 40px;
+  }
+
+  .universe-heading {
+    margin-top: 45px;
+  }
+
+  .heart-galaxy {
+    height: 390px;
+  }
+
+  .galaxy-star {
+    width: 19px;
+    height: 19px;
+  }
+
+  .galaxy-star span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .galaxy-instruction {
+    font-size: 14px;
+  }
+
+  .love-reveal,
+  .love-finale {
+    padding: 32px 18px;
+  }
+
+  .universe-footer {
+    margin-top: 45px;
+  }
+}

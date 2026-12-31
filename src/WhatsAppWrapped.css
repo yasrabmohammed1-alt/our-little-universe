@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap");
+
+.love-languages-page { min-height:100vh; padding-bottom:70px; color:#eee9df; background:#050b08; }
+.love-languages-page button { font-family:inherit; cursor:pointer; }
+.love-languages-nav { height:66px; padding:0 6%; display:flex; align-items:center; justify-content:space-between; color:#d8c08c; font-size:13px; }
+.love-back { display:flex; align-items:center; gap:8px; color:inherit; border:0; background:none; }
+.love-languages-content { width:min(1200px, calc(100% - 24px)); margin:0 auto; text-align:center; }
+.love-intro { padding:36px 10px 18px; }
+.love-intro h1 { margin:0 0 12px; font:400 clamp(40px,6vw,72px)/1 "Cormorant Garamond",Georgia,serif; }
+.love-intro h1 em, .love-card-label { color:#e2c98f; }
+.love-intro p { margin:0; color:#aaa596; font-size:14px; }
+
+.love-portrait { margin:0 0 40px; }
+.love-portrait-frame { position:relative; aspect-ratio:2093 / 966; overflow:hidden; }
+.love-portrait-frame canvas { display:block; width:100%; height:auto; opacity:0; cursor:zoom-in; transition:opacity 1.8s ease; }
+.love-portrait-frame canvas.ready { opacity:1; }
+.love-portrait-frame.zoomed { overflow:auto; }
+.love-portrait-frame.zoomed canvas { width:max(250%,1600px); max-width:none; cursor:zoom-out; }
+.love-status { position:absolute; inset:0; display:grid; place-items:center; margin:0; color:#d8c08c; font:italic 20px "Cormorant Garamond",Georgia,serif; }
+.love-zoom, .love-reveal-button { display:inline-flex; align-items:center; gap:9px; margin-top:14px; padding:11px 18px; border:1px solid #c5a66a80; border-radius:30px; background:none; color:#e2c98f; font-size:12px; }
+
+.love-language-card { width:min(600px,100%); margin:0 auto; padding:32px 16px 24px; box-sizing:border-box; border-block:1px solid #c5a66a40; }
+.love-card-label, .love-meaning { font-size:12px; }
+.love-meaning { color:#9c9588; }
+.love-translation { min-height:75px; display:grid; place-items:center; margin:12px 0; color:#f2dfbd; font:400 clamp(30px,5vw,48px) "Cormorant Garamond",Georgia,serif; }
+.love-language-controls { display:flex; justify-content:center; align-items:center; gap:25px; margin-top:24px; color:#b9ad99; font-size:12px; }
+.love-language-controls button { width:40px; height:40px; display:grid; place-items:center; border:1px solid #c5a66a70; border-radius:50%; background:none; color:#d8bd87; }
+.love-language-controls button:hover, .love-zoom:hover, .love-reveal-button:hover { background:#c5a66a22; }
+.love-language-grid { margin-top:28px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.love-language-grid button { min-width:0; padding:14px; display:flex; flex-direction:column; gap:9px; text-align:left; border:1px solid #ffffff18; background:#ffffff06; color:#eee9df; }
+.love-language-grid button.active { border-color:#d2b47b; background:#c5a66a18; }
+.love-language-grid span { color:#c5a66a; font-size:11px; }
+.love-language-grid strong { font:400 18px "Cormorant Garamond",Georgia,serif; overflow-wrap:anywhere; }
+.love-ending { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:55px; color:#c5a66a; font:italic 19px "Cormorant Garamond",Georgia,serif; }
+
+@media (max-width:650px) {
+  .love-languages-nav { padding:0 14px; font-size:11px; }
+  .love-languages-content { width:calc(100% - 12px); }
+  .love-language-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) { .love-portrait-frame canvas { transition:none; } }

@@ -100,16 +100,42 @@ export default function WhatsAppWrapped() {
 
   // LOAD WHATSAPP DATA
   useEffect(() => {
-    fetch("/whatsapp-wrapped-data.json")
-      .then((response) => {
+    const loadData = async () => {
+      try {
+        const response = await fetch(
+          `${import.meta.env.BASE_URL}whatsapp-wrapped-data.json`,
+          { cache: "no-store" }
+        );
+
         if (!response.ok) {
-          throw new Error("Could not load data");
+          throw new Error(
+            `HTTP ${response.status}: Could not load JSON`
+          );
         }
 
-        return response.json();
-      })
-      .then(setData)
-      .catch(() => setError(true));
+        const rawText = await response.text();
+        console.log("WhatsApp JSON response:", rawText.slice(0, 300));
+
+        const parsedData = JSON.parse(rawText);
+
+        if (
+          !parsedData.monthly ||
+          !parsedData.daily ||
+          !parsedData.senders
+        ) {
+          throw new Error("JSON is missing required data fields.");
+        }
+
+        setData(parsedData);
+        setError(false);
+        console.log("WhatsApp Wrapped data loaded successfully!");
+      } catch (err) {
+        console.error("WHATSAPP WRAPPED ERROR:", err);
+        setError(true);
+      }
+    };
+
+    loadData();
   }, []);
 
   const monthly = data?.monthly || [];
